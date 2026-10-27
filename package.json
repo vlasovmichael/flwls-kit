@@ -9,6 +9,7 @@
     },
     "./tokens.css": "./dist/tokens.css",
     "./themes/guides.css": "./dist/themes/guides.css",
+    "./themes/pulse.css": "./dist/themes/pulse.css",
     "./base.css": "./dist/base.css"
   },
   "files": [
