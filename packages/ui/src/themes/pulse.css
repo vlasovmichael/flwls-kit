@@ -1,0 +1,86 @@
+/*
+  Тема pulse: те же имена токенов, что в tokens.css, другие значения —
+  графитовый грунт, лаймовый акцент данных, крупные скругления.
+  Подключается после tokens.css; шрифты Unbounded и Manrope грузит приложение.
+*/
+
+:root {
+  --ground: #f3f5f1;
+  --panel: #fff;
+  --panel-raised: #fafbf8;
+  --panel-sunk: #e9ede6;
+  --sheen: rgb(255 255 255 / 86%);
+  --ink: #141a16;
+  --ink-2: #3f4943;
+  --ink-3: #56615a;
+  --rule: #d9dfd5;
+  --rule-soft: #e9ede6;
+  --rule-strong: #c3cbbf;
+  --accent: #4a7400;
+  --accent-2: #5e8f00;
+  --accent-ink: #fff;
+  --wash: rgb(74 116 0 / 10%);
+  --data: #4a7400;
+  --data-2: #2e6ad1;
+  --data-wash: rgb(74 116 0 / 12%);
+  --attn: #a34e00;
+  --attn-wash: rgb(240 138 42 / 16%);
+  --loss: #b42318;
+  --loss-wash: rgb(229 72 77 / 12%);
+  --display: "Unbounded Variable", "Unbounded", system-ui, sans-serif;
+  --sans: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --radius: 24px;
+  --radius-sm: 14px;
+}
+
+:root[data-theme="dark"] {
+  --ground: #0a0c0b;
+  --panel: #131715;
+  --panel-raised: #1b201d;
+  --panel-sunk: #1b201d;
+  --sheen: rgb(27 32 29 / 82%);
+  --ink: #eef3ee;
+  --ink-2: #c4cdc6;
+  --ink-3: #9ba79f;
+  --rule: #2a302c;
+  --rule-soft: #1f2421;
+  --rule-strong: #3a423d;
+  --accent: #cbf25c;
+  --accent-2: #b5dc45;
+  --accent-ink: #0a0c0b;
+  --wash: rgb(203 242 92 / 14%);
+  --data: #cbf25c;
+  --data-2: #7db4ff;
+  --data-wash: rgb(203 242 92 / 16%);
+  --attn: #ffa24a;
+  --attn-wash: rgb(255 162 74 / 15%);
+  --loss: #ff6464;
+  --loss-wash: rgb(255 100 100 / 15%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0a0c0b;
+    --panel: #131715;
+    --panel-raised: #1b201d;
+    --panel-sunk: #1b201d;
+    --sheen: rgb(27 32 29 / 82%);
+    --ink: #eef3ee;
+    --ink-2: #c4cdc6;
+    --ink-3: #9ba79f;
+    --rule: #2a302c;
+    --rule-soft: #1f2421;
+    --rule-strong: #3a423d;
+    --accent: #cbf25c;
+    --accent-2: #b5dc45;
+    --accent-ink: #0a0c0b;
+    --wash: rgb(203 242 92 / 14%);
+    --data: #cbf25c;
+    --data-2: #7db4ff;
+    --data-wash: rgb(203 242 92 / 16%);
+    --attn: #ffa24a;
+    --attn-wash: rgb(255 162 74 / 15%);
+    --loss: #ff6464;
+    --loss-wash: rgb(255 100 100 / 15%);
+  }
+}
