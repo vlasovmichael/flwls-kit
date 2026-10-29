@@ -4,6 +4,8 @@ import './h-icon.js';
 export declare const dayKey: (d: Date) => string;
 /** «2026-10-03» → полночь этого дня в местном времени; мусор → null. */
 export declare function parseDay(value: string): Date | null;
+/** «Сегодня» на языке локали: «Today», «Сегодня», «Dzisiaj». */
+export declare function todayLabel(locale: string): string;
 /** Первый день недели по локали: 1 — понедельник, 7 — воскресенье. */
 export declare function firstWeekday(locale: string): number;
 /** Шесть недель всегда: при листании месяцев сетка не меняет высоту. */

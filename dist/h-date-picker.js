@@ -18,6 +18,11 @@ function addMonths(d, n) {
     const last = new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate();
     return new Date(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), last));
 }
+/** «Сегодня» на языке локали: «Today», «Сегодня», «Dzisiaj». */
+export function todayLabel(locale) {
+    const word = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(0, 'day');
+    return word.charAt(0).toLocaleUpperCase(locale) + word.slice(1);
+}
 /** Первый день недели по локали: 1 — понедельник, 7 — воскресенье. */
 export function firstWeekday(locale) {
     try {
@@ -79,7 +84,7 @@ export class HDatePicker extends LitElement {
       min-width: 12rem;
       min-height: calc(var(--space-6) + var(--space-3));
       padding: 0 var(--space-4) 0 var(--space-3);
-      border: var(--border-thin) solid var(--ink-3);
+      border: var(--border-thin) solid var(--rule-strong);
       border-radius: var(--radius-sm);
       background: var(--panel);
       color: var(--ink);
@@ -91,7 +96,7 @@ export class HDatePicker extends LitElement {
     }
 
     :host([open]) .trigger {
-      border-color: var(--ink-2);
+      border-color: var(--accent);
       background: var(--panel-raised);
     }
     @media (hover: hover) {
@@ -117,6 +122,12 @@ export class HDatePicker extends LitElement {
     td:focus-visible {
       outline: var(--border-thick) solid var(--accent);
       outline-offset: 2px;
+    }
+
+    /* Фокус поля — цветом рамки, как у h-field; кольцо — у дней и стрелок. */
+    .trigger:focus-visible {
+      outline: none;
+      border-color: var(--accent);
     }
 
     /* Календарь в верхнем слое: его не обрезает overflow: hidden у предков поля. */
@@ -626,7 +637,7 @@ export class HDatePicker extends LitElement {
             }}>Done</button>`
             : html `<button type="button" class="text-button" @click=${() => {
                 this.#pick(this.#clamp(this.#today()));
-            }}>Today</button>`}
+            }}>${todayLabel(this.#lang)}</button>`}
         </div>
       </div>
     `;
