@@ -41,11 +41,14 @@ export class HField extends LitElement {
       font-weight: 500;
     }
 
+    /* Высота как у h-button, h-select и h-date-picker: в ряду формы они в линию. */
     .control {
+      box-sizing: border-box;
       display: flex;
       align-items: center;
       gap: var(--space-2);
-      padding: var(--space-2) var(--space-3);
+      min-height: calc(var(--space-6) + var(--space-3));
+      padding: 0 var(--space-3);
       border: var(--border-thin) solid var(--rule-strong);
       border-radius: var(--radius-sm);
       background: var(--panel);
@@ -63,9 +66,13 @@ export class HField extends LitElement {
       background: var(--active-wash);
     }
 
-    .control:focus-within {
-      outline: var(--border-thick) solid var(--accent);
-      outline-offset: var(--space-1);
+    .control:has(textarea) {
+      padding: var(--space-2) var(--space-3);
+    }
+
+    /* Фокус — цвет рамки: кольцо с отступом наезжает на соседние поля. */
+    .control:focus-within:has(input:focus, textarea:focus) {
+      border-color: var(--accent);
     }
 
     /* Красная рамка — от aria-invalid, а не от атрибута error: error="" тоже атрибут. */
@@ -115,8 +122,7 @@ export class HField extends LitElement {
       font-size: var(--text-small);
     }
 
-    .description:empty,
-    .error:empty {
+    [hidden] {
       display: none;
     }
 
@@ -209,6 +215,11 @@ export class HField extends LitElement {
     `;
   }
 
+  /** Пустая подсказка не занимает места; :empty не помогает — внутри всегда slot. */
+  #has(slot: 'description' | 'error'): boolean {
+    return Boolean(this[slot]) || this.querySelector(`[slot="${slot}"]`) !== null;
+  }
+
   #input(event: InputEvent) {
     this.value = (event.currentTarget as ControlElement).value;
   }
@@ -230,10 +241,10 @@ export class HField extends LitElement {
           ${this.renderControl()}
           <slot name="suffix"></slot>
         </span>
-        <span id=${this.descriptionId} class="description">
+        <span id=${this.descriptionId} class="description" ?hidden=${!this.#has('description')}>
           <slot name="description">${this.description}</slot>
         </span>
-        <span id=${this.errorId} class="error">
+        <span id=${this.errorId} class="error" ?hidden=${!this.#has('error')}>
           <slot name="error">${this.error}</slot>
         </span>
       </label>
