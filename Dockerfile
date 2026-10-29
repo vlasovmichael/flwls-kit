@@ -1,5 +1,5 @@
 # Сайт дизайн-системы: Storybook собирается в статику, nginx её отдаёт. Кит как пакет сюда не входит.
-FROM node:22-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /kit
 COPY package.json package-lock.json ./
 COPY packages/ui/package.json packages/ui/
