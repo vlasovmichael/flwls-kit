@@ -32,7 +32,7 @@ const DEFAULT_STYLES = css`
     min-width: 9rem;
     min-height: calc(var(--space-6) + var(--space-3));
     padding: 0 var(--space-3) 0 var(--space-4);
-    border: var(--border-thin) solid var(--rule);
+    border: var(--border-thin) solid var(--rule-strong);
     border-radius: var(--radius-sm);
     background: var(--panel);
     color: var(--ink);
@@ -44,15 +44,17 @@ const DEFAULT_STYLES = css`
 
   @media (hover: hover) {
     h-select .select-button:hover:not(:disabled) {
-      border-color: var(--rule-strong);
+      border-color: var(--ink-2);
       background: var(--panel-raised);
     }
   }
   h-select .select-button:active:not(:disabled) { background: var(--panel-sunk); }
 
-  h-select .select-button:focus-visible {
-    outline: var(--border-thick) solid var(--accent);
-    outline-offset: 2px;
+  /* Фокус и открытый список — цвет рамки, как у h-field. */
+  h-select .select-button:focus-visible,
+  h-select[data-open='true'] .select-button {
+    outline: none;
+    border-color: var(--accent);
   }
 
   h-select .select-button:disabled {
