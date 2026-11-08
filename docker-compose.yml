@@ -9,13 +9,13 @@ services:
       # Только loopback, для отладки через ssh -L: снаружи сайт виден через туннель.
       - '127.0.0.1:3070:80'
     networks:
-      - gateway_net
+      - edge_kit_docs
     mem_limit: 64m
     logging:
       driver: json-file
       options: { max-size: '5m', max-file: '2' }
 
 networks:
-  gateway_net:
-    name: gateway_net
+  edge_kit_docs:
+    name: edge_kit_docs
     external: true
