@@ -8,7 +8,7 @@ RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY . .
 RUN npx storybook build --quiet -o /site
 
-FROM nginx:1.27-alpine
+FROM nginx:1.30-alpine
 COPY deploy/docs-nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /site /usr/share/nginx/html
 HEALTHCHECK --interval=60s --timeout=5s --retries=3 \
